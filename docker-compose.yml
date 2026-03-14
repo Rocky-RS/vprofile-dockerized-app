@@ -1,0 +1,33 @@
+services:
+
+  mysql:
+    image: mysql:5.7
+    container_name: vprofile-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: accounts
+    ports:
+      - "3306:3306"
+
+  memcached:
+    image: memcached:latest
+    container_name: vprofile-memcached
+    ports:
+      - "11211:11211"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: vprofile-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  vprofile-app:
+    build: .
+    container_name: vprofile-app
+    depends_on:
+      - mysql
+      - memcached
+      - rabbitmq
+    ports:
+      - "8080:8080"

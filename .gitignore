@@ -1,0 +1,21 @@
+# Maven build files
+target/
+
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# Docker secrets / credentials
+*.pem
+*.key
+*.crt
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
